@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ensamble Vocal Taktus - Dirección Coral Profesional, Santiago Chile">
+    <title>Ensamble Vocal Taktus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Karla', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+
+        h1, h2, h3, .logo-text {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: #1a1a1a;
+            color: white;
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 60px;
+            width: auto;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 2rem;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #E8A020;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.4rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #E8A020;
+            letter-spacing: 0.5px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Sections */
+        section {
+            padding: 4rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        section h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #1a1a1a;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: #E8A020;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            color: #1a1a1a;
+            font-size: 1.3rem;
+            margin: 1.5rem 0 0.5rem 0;
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .credentials {
+            background-color: #f0f0f0;
+            padding: 1.5rem;
+            border-left: 4px solid #E8A020;
+            margin-top: 1.5rem;
+        }
+
+        .credentials h4 {
+            color: #1a1a1a;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Director Section */
+        .director {
+            background-color: #white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .director h3 {
+            color: #E8A020;
+            margin-bottom: 0.5rem;
+        }
+
+        .director-title {
+            color: #1a1a1a;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+        }
+
+        .project-card h3 {
+            color: #1a1a1a;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .project-card .year {
+            color: #E8A020;
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .project-card p {
+            line-height: 1.6;
+            color: #555;
+        }
+
+        /* Videos Section */
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .contact-item h3 {
+            color: #1a1a1a;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-item p {
+            color: #E8A020;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .contact-item p a {
+            white-space: nowrap;
+        }
+
+        @media (max-width: 480px) {
+            .contact-item p {
+                font-size: 0.85rem;
+            }
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            color: #1a1a1a;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #E8A020;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav a {
+                margin-left: 1rem;
+                font-size: 0.85rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+
+            section h2 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <img src="logo-white.png" alt="Ensamble Vocal Taktus">
+            </div>
+            <nav>
+                <a href="#sobre">Sobre</a>
+                <a href="#proyectos">Proyectos</a>
+                <a href="#videos">Videos</a>
+                <a href="#contacto">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1>Ensamble Vocal Taktus</h1>
+        <p>Excelencia en la interpretación coral y exploración de repertorio latinoamericano contemporáneo</p>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- About Section -->
+        <section id="sobre">
+            <h2>Sobre Nosotros</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Trayectoria</h3>
+                    <p>Ensamble Vocal Taktus nace de la visión artística de <strong>Javiera Lara Salvador</strong>, directora coral titulada de la Universidad de Chile y Magíster en Artes Musicales (Dirección Coral) de la Universidad Mayor.</p>
+                    
+                    <p>A través de más de una década de trabajo, el ensamble se ha consolidado como un referente en la práctica coral profesional en Santiago, con énfasis en la exploración de repertorio latinoamericano contemporáneo y conformaciones poco habituales de coro e instrumentos.</p>
+
+                    <h3>Enfoque Artístico</h3>
+                    <p>Nos caracteriza la búsqueda de una interpretación que integra rigor técnico con creatividad vocal. Colaboramos con compositores contemporáneos, exploramos formatos multidisciplinarios —desde a cappella hasta formaciones con instrumentos— y buscamos conexiones auténticas con audiencias diversas a través de la voz.</p>
+                </div>
+
+                <div>
+                    <div class="director">
+                        <h3>Directora</h3>
+                        <div class="director-title">Javiera Lara Salvador</div>
+                        <p>Directora coral titulada de la Universidad de Chile y Magíster en Artes Musicales (Dirección Coral) de la Universidad Mayor.</p>
+                        
+                        <div class="credentials">
+                            <h4>Hitos Recientes del Ensamble</h4>
+                            <p>• Soda Stereo Sinfónico - Teatro La Cúpula (agosto 2026)<br>
+                            • Estreno "Son of God" (Whitbourn) en Iglesia San Miguel Arcángel (enero 2026)<br>
+                            • Lanzamiento disco "Saxofones y Voces de Latinoamérica"<br>
+                            • Estreno y grabación "Tres Cantos de Amor" (Claudio Acevedo)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="proyectos">
+            <h2>Proyectos Principales</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3>Soda Stereo Sinfónico</h3>
+                    <div class="year">Agosto 2026</div>
+                    <p>Participación como Ensamble Vocal Taktus en el concierto "Soda Stereo Sinfónico" en el Teatro La Cúpula junto a la agrupación argentina Música para Volar. Interpretación de música sinfónica rock.</p>
+                </div>
+
+                <div class="project-card">
+                    <h3>Estreno Misa "Son of God"</h3>
+                    <div class="year">Enero 2026</div>
+                    <p>Estreno en Chile de "Son of God", Misa para Coro, Órgano y Saxofón Soprano del compositor James Whitbourn. Presentación en la Iglesia San Miguel Arcángel, consolidando la posición del ensamble en el repertorio de música sagrada contemporánea.</p>
+                </div>
+
+                <div class="project-card">
+                    <h3>"Saxofones y Voces de Latinoamérica"</h3>
+                    <div class="year">Lanzamiento 2024–2025</div>
+                    <p>Grabación discográfica que documenta la combinación única entre voces y cuarteto de saxofones. Proyecto que ha consolidado el diálogo entre la voz coral y la música instrumental contemporánea.</p>
+                </div>
+
+                <div class="project-card">
+                    <h3>"Tres Cantos de Amor"</h3>
+                    <div class="year">Grabación y Estreno 2024</div>
+                    <p>Obra del compositor chileno Claudio Acevedo. Grabación y estreno como parte del proyecto de creación U-Creart "Saxofones en la música coral latinoamericana."</p>
+                </div>
+
+                <div class="project-card">
+                    <h3>"Second Sacred Concert" de Duke Ellington</h3>
+                    <div class="year">2024</div>
+                    <p>Estreno en Chile en la Catedral Metropolitana de Santiago. Interpretación de repertorio sacro jazzístico norteamericano, demostrando la versatilidad del ensamble en géneros y lenguajes diversos.</p>
+                </div>
+
+                <div class="project-card">
+                    <h3>"Música Sacra Vol. 1"</h3>
+                    <div class="year">2023–2024</div>
+                    <p>Grabación discográfica del compositor chileno Carlos Zamora, financiada por el Fondo de Fomento de la Música Nacional (convocatoria 2023).</p>
+                </div>
+
+                <div class="project-card">
+                    <h3>Festivales y Conciertos</h3>
+                    <div class="year">2014–Presente</div>
+                    <p>Participación regular en Festival PRISMAS, Festival de Música Contemporánea (Universidad de Chile), Encuentro de Música Sacra UC, Jornadas de Saxofón UAHC y Congreso de Música Coral ALACC.</p>
+                </div>
+
+                <div class="project-card">
+                    <h3>Trayectoria Integral</h3>
+                    <div class="year">Desde 2014</div>
+                    <p>Más de una década de actividad como instancia independiente de interpretación, profesionalización y difusión de repertorio coral docto y popular, del siglo XIX a la actualidad, en formatos diversos.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Videos Section -->
+        <section id="videos">
+            <h2>Videos</h2>
+            <p style="text-align: center; margin-bottom: 2rem; color: #666;">Experiencias y actuaciones del ensamble</p>
+            <div class="videos-grid">
+                <!-- Reemplaza estos URLs con los videos reales -->
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/qZXFwi9QI0o" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/UFAA3QjwT0s" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/RfnId_qjyHo" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/psDeHUJjrAM" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contacto">
+            <h2>Contacto</h2>
+            <div class="contact-content">
+                <p>Para consultas sobre actuaciones, colaboraciones, talleres o cualquier información del Ensamble Vocal Taktus</p>
+                <div class="contact-info">
+                    <div class="contact-item" style="grid-column: 1 / -1;">
+                        <h3>Email</h3>
+                        <p><a href="mailto:taktusensamblevocal@gmail.com" style="color: #E8A020; text-decoration: none;">taktusensamblevocal@gmail.com</a></p>
+                    </div>
+                    <div class="contact-item" style="grid-column: 1 / -1;">
+                        <h3>Santiago, Chile</h3>
+                        <p>Región Metropolitana</p>
+                    </div>
+                </div>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/taktusensamble/" target="_blank">Instagram Ensamble</a>
+                    <a href="https://www.instagram.com/jlarasalvador/" target="_blank">Instagram Directora</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Ensamble Vocal Taktus. Dirección: Javiera Lara Salvador</p>
+        <p>Santiago, Chile</p>
+    </footer>
+</body>
+</html>
